@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-Day Holiday English Adventure for Kids!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #fffbeb 0%, #e0f2fe 50%, #fce7f3 100%);
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, .font-fun {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .kid-card {
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.06), 0 12px 24px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .kid-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .kid-btn:active {
+      transform: translateY(3px);
+    }
+    .draw-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      background-color: #ffffff;
+      border-radius: 1rem;
+      border: 3px dashed #38bdf8;
+    }
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    /* Print styling for Certificate only */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-print-area, #certificate-print-area * {
+        visibility: visible;
+      }
+      #certificate-print-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #fffbeb !important;
+        box-shadow: none !important;
+        border: 8px double #f59e0b !important;
+        padding: 40px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    .tab-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .tab-scroll::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Message Box (no alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-500 text-white font-fun px-5 py-3 rounded-2xl shadow-xl border-2 border-white flex items-center gap-2 transition-all">
+    <span id="toast-icon">🌟</span>
+    <span id="toast-msg">Hebat!</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b-4 border-amber-300 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="showTab('home')">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-400 flex items-center justify-center text-2xl shadow-md">
+          🚀
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-blue-700 leading-tight">10-Day Holiday English Adventure!</h1>
+          <p class="text-xs sm:text-sm text-teal-600 font-bold">Petualangan Bahasa Inggris Liburan Anak (EN / ID)</p>
+        </div>
+      </div>
+
+      <!-- Progress Badge -->
+      <div class="flex items-center gap-3">
+        <div class="bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-2xl flex items-center gap-2">
+          <span class="text-xl">⭐</span>
+          <span class="font-fun font-bold text-amber-700 text-sm sm:text-base"><span id="completed-count">0</span> / 10 Hari</span>
+        </div>
+        <button onclick="showTab('home')" class="kid-btn bg-sky-500 hover:bg-sky-600 text-white font-fun font-bold px-4 py-2 rounded-2xl text-sm shadow-md">
+          🗺️ Peta
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Day Navigation Tabs -->
+    <div class="max-w-5xl mx-auto px-4 pb-2.5 overflow-x-auto tab-scroll">
+      <div id="nav-tabs" class="flex items-center gap-2 w-max"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 pt-6">
+    <!-- ==================== HOME / PROFILE & PROGRESS MAP ==================== -->
+    <section id="tab-home" class="tab-panel space-y-6">
+      <!-- Welcome Banner -->
+      <div class="kid-card bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 text-white p-6 sm:p-8 border-4 border-white relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-block bg-amber-300 text-amber-900 font-fun font-bold px-3 py-1 rounded-full text-xs sm:text-sm mb-3">
+            ✨ Welcome, Little Explorer!
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold mb-2">Ayo Belajar Bahasa Inggris dengan Ceria!</h2>
+          <p class="text-sky-50 text-sm sm:text-base font-medium">
+            Modul interaktif 10 hari ini dilengkapi suara pengucapan 🔊, papan gambar 🎨, kuis seru, dan generator naskah perkenalan diri otomatis!
+          </p>
+          <!-- Progress Bar -->
+          <div class="mt-5">
+            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+              <span>Progres Petualanganmu</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <div class="w-full h-4 bg-white/30 rounded-full overflow-hidden border border-white/50">
+              <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-amber-300 to-emerald-300 transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hidden md:block absolute right-6 bottom-2 text-8xl opacity-90 select-none">🎒</div>
+      </div>
+
+      <!-- My Adventure Profile -->
+      <div class="kid-card bg-white p-6 border-4 border-amber-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-xl sm:text-2xl font-bold text-amber-600 flex items-center gap-2">
+            🪪 My Adventure Profile (Profil Petualangku)
+          </h3>
+          <span class="text-xs bg-emerald-100 text-emerald-700 font-bold px-3 py-1 rounded-full">Tersimpan otomatis 💾</span>
+        </div>
+        <p class="text-sm text-slate-600 mb-4">Data ini otomatis terhubung ke naskah perkenalan di Hari 1, 2, 10, dan Sertifikatmu!</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">My Name (Namaku)</label>
+            <input type="text" id="prof-name" placeholder="Contoh: Raka Pratama" class="profile-input w-full px-4 py-2.5 rounded-2xl border-2 border-amber-200 focus:border-sky-400 outline-none bg-amber-50/40 font-bold" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">My Nickname (Panggilanku)</label>
+            <input type="text" id="prof-nick" placeholder="Contoh: Raka" class="profile-input w-full px-4 py-2.5 rounded-2xl border-2 border-amber-200 focus:border-sky-400 outline-none bg-amber-50/40 font-bold" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">My Age (Usiaku)</label>
+            <input type="text" id="prof-age" placeholder="Contoh: 8" class="profile-input w-full px-4 py-2.5 rounded-2xl border-2 border-amber-200 focus:border-sky-400 outline-none bg-amber-50/40 font-bold" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">City (Kotaku)</label>
+            <input type="text" id="prof-city" placeholder="Contoh: Jakarta" class="profile-input w-full px-4 py-2.5 rounded-2xl border-2 border-amber-200 focus:border-sky-400 outline-none bg-amber-50/40 font-bold" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 10-Day Learning Map -->
+      <div class="kid-card bg-white p-6 border-4 border-sky-200">
+        <h3 class="text-xl sm:text-2xl font-bold text-blue-700 mb-4 flex items-center gap-2">
+          🗺️ 10-Day Learning Map (Peta Belajar 10 Hari)
+        </h3>
+        <div id="progress-map-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4"></div>
+      </div>
+
+      <!-- How to Use -->
+      <div class="kid-card bg-emerald-50 p-5 border-4 border-emerald-200 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="flex items-start gap-3">
+          <div class="text-3xl">🔊</div>
+          <div>
+            <h4 class="font-bold text-emerald-800">Listen & Repeat</h4>
+            <p class="text-xs text-emerald-700">Klik tombol suara untuk mendengar cara baca Bahasa Inggris, lalu ulangi 3 kali!</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="text-3xl">🎨</div>
+          <div>
+            <h4 class="font-bold text-emerald-800">Draw & Write</h4>
+            <p class="text-xs text-emerald-700">Gambar langsung di papan gambar digital dan lengkapi kalimat perkenalanmu.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="text-3xl">⭐</div>
+          <div>
+            <h4 class="font-bold text-emerald-800">Collect Stars</h4>
+            <p class="text-xs text-emerald-700">Centang tantangan bicara setiap hari untuk mengumpulkan 10 bintang!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DAY 1 ==================== -->
+    <section id="tab-day1" class="tab-panel hidden space-y-6">
+      <div class="kid-card bg-gradient-to-r from-sky-400 to-blue-500 text-white p-6 border-4 border-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">DAY 1 OF 10</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">👋 Hello! What is Your Name?</h2>
+            <p class="text-sky-50 text-sm mt-1">Halo! Siapa Namamu? — Belajar menyapa & memperkenalkan nama.</p>
+          </div>
+          <span class="text-5xl">😊</span>
+        </div>
+      </div>
+
+      <!-- Vocabulary Cards -->
+      <div class="kid-card bg-white p-6 border-4 border-sky-200">
+        <h3 class="text-xl font-bold text-blue-700 mb-3">📚 Key Vocabulary (Klik 🔊 untuk dengar!)</h3>
+        <div id="vocab-day1" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Mini Dialogue -->
+      <div class="kid-card bg-amber-50 p-6 border-4 border-amber-200">
+        <h3 class="text-xl font-bold text-amber-700 mb-3">💬 Mini Dialogue (Percakapan Mini)</h3>
+        <div class="space-y-2.5 text-sm sm:text-base">
+          <div class="bg-white p-3 rounded-2xl border-2 border-amber-200 flex items-center justify-between gap-2">
+            <div><strong class="text-blue-600">Raka:</strong> Hello! Good morning. What is your name? <span class="text-slate-500 text-xs block">(Halo! Selamat pagi. Siapa namamu?)</span></div>
+            <button onclick="speak('Hello! Good morning. What is your name?')" class="kid-btn bg-sky-100 hover:bg-sky-200 text-sky-700 px-3 py-2 rounded-xl font-bold">🔊</button>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border-2 border-pink-200 flex items-center justify-between gap-2">
+            <div><strong class="text-pink-600">Siti:</strong> Hi! My name is Siti. What is your name? <span class="text-slate-500 text-xs block">(Hai! Namaku Siti. Siapa namamu?)</span></div>
+            <button onclick="speak('Hi! My name is Siti. What is your name?')" class="kid-btn bg-pink-100 hover:bg-pink-200 text-pink-700 px-3 py-2 rounded-xl font-bold">🔊</button>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border-2 border-amber-200 flex items-center justify-between gap-2">
+            <div><strong class="text-blue-600">Raka:</strong> My name is Raka. Nice to meet you! <span class="text-slate-500 text-xs block">(Namaku Raka. Senang bertemu denganmu!)</span></div>
+            <button onclick="speak('My name is Raka. Nice to meet you!')" class="kid-btn bg-sky-100 hover:bg-sky-200 text-sky-700 px-3 py-2 rounded-xl font-bold">🔊</button>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border-2 border-pink-200 flex items-center justify-between gap-2">
+            <div><strong class="text-pink-600">Siti:</strong> Nice to meet you too! <span class="text-slate-500 text-xs block">(Senang bertemu denganmu juga!)</span></div>
+            <button onclick="speak('Nice to meet you too!')" class="kid-btn bg-pink-100 hover:bg-pink-200 text-pink-700 px-3 py-2 rounded-xl font-bold">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canvas & Intro Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="kid-card bg-white p-5 border-4 border-teal-200">
+          <h3 class="text-lg font-bold text-teal-700 mb-2">🎨 A. Draw Yourself! (Gambar Wajah Tersenyummu)</h3>
+          <div class="canvas-toolbar flex flex-wrap items-center gap-2 mb-2" data-target="canvas-day1"></div>
+          <canvas id="canvas-day1" class="draw-canvas w-full h-56"></canvas>
+        </div>
+        <div class="kid-card bg-white p-5 border-4 border-orange-200 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-orange-600 mb-3">✍️ B. Your Introduction (Tulis Perkenalanmu)</h3>
+            <div class="space-y-3 bg-orange-50/60 p-4 rounded-2xl border-2 border-orange-100">
+              <p class="font-bold text-slate-700">Hello! My name is:</p>
+              <input type="text" id="d1-name" placeholder="Namamu..." class="sync-name w-full px-3 py-2 rounded-xl border-2 border-orange-200 bg-white font-bold" />
+              <p class="font-bold text-slate-700">You can call me (Kamu bisa memanggilku):</p>
+              <input type="text" id="d1-nick" placeholder="Panggilanmu..." class="sync-nick w-full px-3 py-2 rounded-xl border-2 border-orange-200 bg-white font-bold" />
+              <p class="font-bold text-teal-700">Nice to meet you! 😊</p>
+            </div>
+          </div>
+          <button onclick="speakDay1Intro()" class="mt-4 kid-btn w-full bg-orange-400 hover:bg-orange-500 text-white font-fun font-bold py-3 rounded-2xl shadow-md">
+            🔊 Dengarkan Perkenalanku!
+          </button>
+        </div>
+      </div>
+
+      <!-- Day 1 Challenge -->
+      <div class="day-challenge-box" data-day="1" data-text="Ucapkan perkenalanmu di depan cermin 3 kali dengan senyum lebar!"></div>
+    </section>
+
+    <!-- ==================== DAY 2 ==================== -->
+    <section id="tab-day2" class="tab-panel hidden space-y-6">
+      <div class="kid-card bg-gradient-to-r from-teal-400 to-emerald-500 text-white p-6 border-4 border-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">DAY 2 OF 10</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">🎂 How Old Are You &amp; Where Do You Live?</h2>
+            <p class="text-teal-50 text-sm mt-1">Belajar angka 1–12, usia, dan tempat tinggal kita.</p>
+          </div>
+          <span class="text-5xl">🏠</span>
+        </div>
+      </div>
+
+      <!-- Numbers 1-12 -->
+      <div class="kid-card bg-white p-6 border-4 border-teal-200">
+        <h3 class="text-xl font-bold text-teal-700 mb-3">🔢 Numbers 1–12 (Klik angka untuk mendengar!)</h3>
+        <div id="numbers-day2" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
+      </div>
+
+      <!-- Magic Sentences & Form -->
+      <div class="kid-card bg-white p-6 border-4 border-sky-200 space-y-4">
+        <h3 class="text-xl font-bold text-blue-700">✨ Magic Sentences &amp; Practice</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-sky-50 p-4 rounded-2xl border-2 border-sky-100">
+          <div>
+            <label class="text-xs font-bold text-slate-600">Hello! My name is:</label>
+            <input type="text" class="sync-name w-full mt-1 px-3 py-2 rounded-xl border-2 border-sky-200 bg-white font-bold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">I am ___ years old:</label>
+            <input type="text" class="sync-age w-full mt-1 px-3 py-2 rounded-xl border-2 border-sky-200 bg-white font-bold" placeholder="contoh: 8 / eight" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">I live in (Kota/Tempat):</label>
+            <input type="text" class="sync-city w-full mt-1 px-3 py-2 rounded-xl border-2 border-sky-200 bg-white font-bold" placeholder="contoh: Surabaya" />
+          </div>
+        </div>
+        <button onclick="speakDay2Intro()" class="kid-btn bg-teal-500 hover:bg-teal-600 text-white font-fun font-bold px-5 py-2.5 rounded-2xl shadow-md">
+          🔊 Bacakan Kalimat Hari 2
+        </button>
+      </div>
+
+      <!-- Mini Interview -->
+      <div class="kid-card bg-white p-6 border-4 border-amber-200">
+        <h3 class="text-xl font-bold text-amber-600 mb-2">🎤 Mini Interview (Wawancara 2 Orang di Rumah!)</h3>
+        <p class="text-sm text-slate-600 mb-3">Tanya: <strong>"How old are you?"</strong> &amp; <strong>"Where do you live?"</strong></p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-amber-200 text-amber-900">
+                <th class="p-2.5 rounded-tl-xl text-left">Name (Nama)</th>
+                <th class="p-2.5 text-left">Age (Umur)</th>
+                <th class="p-2.5 rounded-tr-xl text-left">City / House (Tempat Tinggal)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-amber-100">
+                <td class="p-2"><input type="text" data-save="d2_i1_name" class="save-field w-full px-3 py-2 rounded-xl border-2 border-amber-100" placeholder="Orang 1" /></td>
+                <td class="p-2"><input type="text" data-save="d2_i1_age" class="save-field w-full px-3 py-2 rounded-xl border-2 border-amber-100" placeholder="Umur" /></td>
+                <td class="p-2"><input type="text" data-save="d2_i1_city" class="save-field w-full px-3 py-2 rounded-xl border-2 border-amber-100" placeholder="Kota / Rumah" /></td>
+              </tr>
+              <tr>
+                <td class="p-2"><input type="text" data-save="d2_i2_name" class="save-field w-full px-3 py-2 rounded-xl border-2 border-amber-100" placeholder="Orang 2" /></td>
+                <td class="p-2"><input type="text" data-save="d2_i2_age" class="save-field w-full px-3 py-2 rounded-xl border-2 border-amber-100" placeholder="Umur" /></td>
+                <td class="p-2"><input type="text" data-save="d2_i2_city" class="save-field w-full px-3 py-2 rounded-xl border-2 border-amber-100" placeholder="Kota / Rumah" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="day-challenge-box" data-day="2" data-text="Gabungkan kalimat Hari 1 dan Hari 2 dengan suara lantang!"></div>
+    </section>
+
+    <!-- ==================== DAY 3 ==================== -->
+    <section id="tab-day3" class="tab-panel hidden space-y-6">
+      <div class="kid-card bg-gradient-to-r from-purple-400 to-fuchsia-500 text-white p-6 border-4 border-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">DAY 3 OF 10</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">💖 Feelings &amp; Magic Polite Words</h2>
+            <p class="text-purple-50 text-sm mt-1">Belajar menceritakan perasaan dan 4 kata ajaib sopan santun!</p>
+          </div>
+          <span class="text-5xl">🤩</span>
+        </div>
+      </div>
+
+      <!-- Feelings -->
+      <div class="kid-card bg-white p-6 border-4 border-purple-200">
+        <h3 class="text-xl font-bold text-purple-700 mb-3">😊 How Are You Today? (Pilih &amp; dengar!)</h3>
+        <div id="feelings-day3" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+      </div>
+
+      <!-- 4 Magic Polite Words -->
+      <div class="kid-card bg-amber-50 p-6 border-4 border-amber-200">
+        <h3 class="text-xl font-bold text-amber-700 mb-3">✨ 4 Magic Polite Words (4 Kata Ajaib)</h3>
+        <div id="polite-day3" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Canvas & Quiz -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="kid-card bg-white p-5 border-4 border-purple-200">
+          <h3 class="text-lg font-bold text-purple-700 mb-2">🎨 A. Draw Your Feeling Today!</h3>
+          <div class="canvas-toolbar flex flex-wrap items-center gap-2 mb-2" data-target="canvas-day3"></div>
+          <canvas id="canvas-day3" class="draw-canvas w-full h-56"></canvas>
+        </div>
+        <div class="kid-card bg-white p-5 border-4 border-pink-200">
+          <h3 class="text-lg font-bold text-pink-600 mb-3">🧩 B. Kuis Kata Ajaib (Pilih jawaban yang tepat!)</h3>
+          <div id="polite-quiz" class="space-y-3 text-sm"></div>
+        </div>
+      </div>
+
+      <div class="day-challenge-box" data-day="3" data-text="Gunakan kata 'Please' dan 'Thank you' minimal 3 kali hari ini!"></div>
+    </section>
+
+    <!-- ==================== DAY 4 ==================== -->
+    <section id="tab-day4" class="tab-panel hidden space-y-6">
+      <div class="kid-card bg-gradient-to-r from-orange-400 to-rose-400 text-white p-6 border-4 border-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">DAY 4 OF 10</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">👨‍👩‍👧‍👦 My Lovely Family (Keluarga Tercintaku)</h2>
+            <p class="text-orange-50 text-sm mt-1">Kenalkan anggota keluargamu dalam Bahasa Inggris!</p>
+          </div>
+          <span class="text-5xl">❤️</span>
+        </div>
+      </div>
+
+      <!-- Family Vocab -->
+      <div class="kid-card bg-white p-6 border-4 border-orange-200">
+        <h3 class="text-xl font-bold text-orange-600 mb-3">👨‍👩‍👧 Family Vocabulary (Klik 🔊 untuk dengar!)</h3>
+        <div id="vocab-day4" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Canvas & Family Story -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="kid-card bg-white p-5 border-4 border-rose-200">
+          <h3 class="text-lg font-bold text-rose-600 mb-2">🎨 A. My Family Portrait (Gambar Keluargamu)</h3>
+          <div class="canvas-toolbar flex flex-wrap items-center gap-2 mb-2" data-target="canvas-day4"></div>
+          <canvas id="canvas-day4" class="draw-canvas w-full h-56"></canvas>
+        </div>
+        <div class="kid-card bg-white p-5 border-4 border-orange-200 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-orange-600 mb-3">✍️ B. Introduce Your Family</h3>
+            <div class="space-y-2.5 text-sm bg-orange-50 p-4 rounded-2xl border-2 border-orange-100">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-1">
+                <span class="font-bold whitespace-nowrap">This is my father. His name is</span>
+                <input type="text" data-save="d4_dad" class="save-field flex-1 px-3 py-1.5 rounded-xl border-2 border-orange-200 bg-white font-bold" placeholder="Nama Ayah" />
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-1">
+                <span class="font-bold whitespace-nowrap">This is my mother. Her name is</span>
+                <input type="text" data-save="d4_mom" class="save-field flex-1 px-3 py-1.5 rounded-xl border-2 border-orange-200 bg-white font-bold" placeholder="Nama Ibu" />
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold">I have</span>
+                <input type="text" data-save="d4_bro" class="save-field w-16 px-2 py-1.5 rounded-xl border-2 border-orange-200 bg-white font-bold text-center" placeholder="0" />
+                <span class="font-bold">brother(s) and</span>
+                <input type="text" data-save="d4_sis" class="save-field w-16 px-2 py-1.5 rounded-xl border-2 border-orange-200 bg-white font-bold text-center" placeholder="0" />
+                <span class="font-bold">sister(s).</span>
+              </div>
+              <p class="font-bold text-rose-600 pt-1">I love my family! ❤️</p>
+            </div>
+          </div>
+          <button onclick="speakDay4Family()" class="mt-4 kid-btn w-full bg-rose-400 hover:bg-rose-500 text-white font-fun font-bold py-3 rounded-2xl shadow-md">
+            🔊 Dengarkan Cerita Keluargaku!
+          </button>
+        </div>
+      </div>
+
+      <div class="day-challenge-box" data-day="4" data-text="Tunjuk foto keluargamu dan ucapkan 'This is my...' dalam Bahasa Inggris!"></div>
+    </section>
+
+    <!-- ==================== DAY 5 ==================== -->
+    <section id="tab-day5" class="tab-panel hidden space-y-6">
+      <div class="kid-card bg-gradient-to-r from-pink-400 to-purple-500 text-white p-6 border-4 border-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">DAY 5 OF 10</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">🌈 Colors &amp; Favorite Toys</h2>
+            <p class="text-pink-50 text-sm mt-1">Belajar warna pelangi dan mainan favorit yang seru!</p>
+          </div>
+          <span class="text-5xl">🧸</span>
+        </div>
+      </div>
+
+      <!-- Colors -->
+      <div class="kid-card bg-white p-6 border-4 border-pink-200">
+        <h3 class="text-xl font-bold text-pink-600 mb-3">🎨 Rainbow Colors (Klik warna untuk mendengar!)</h3>
+        <div id="colors-day5" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Toys -->
+      <div class="kid-card bg-white p-6 border-4 border-purple-200">
+        <h3 class="text-xl font-bold text-purple-600 mb-3">🚗 Fun Toys (Mainan Seru)</h3>
+        <div id="toys-day5" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+      </div>
+
+      <!-- Color Hunt -->
+      <div class="kid-card bg-white p-6 border-4 border-amber-200">
+        <h3 class="text-xl font-bold text-amber-600 mb-3">🔍 Color Hunt! (Berburu Warna di Rumahmu!)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <div class="flex items-center gap-3 bg-red-50 p-3 rounded-2xl border-2 border-red-200">
+            <span class="w-8 h-8 rounded-full bg-red-500 shrink-0"></span>
+            <input type="text" data-save="d5_red" class="save-field flex-1 px-3 py-2 rounded-xl border border-red-200 bg-white font-bold text-sm" placeholder="Benda warna MERAH..." />
+          </div>
+          <div class="flex items-center gap-3 bg-blue-50 p-3 rounded-2xl border-2 border-blue-200">
+            <span class="w-8 h-8 rounded-full bg-blue-500 shrink-0"></span>
+            <input type="text" data-save="d5_blue" class="save-field flex-1 px-3 py-2 rounded-xl border border-blue-200 bg-white font-bold text-sm" placeholder="Benda warna BIRU..." />
+          </div>
+          <div class="flex items-center gap-3 bg-yellow-50 p-3 rounded-2xl border-2 border-yellow-200">
+            <span class="w-8 h-8 rounded-full bg-yellow-400 shrink-0"></span>
+            <input type="text" data-save="d5_yellow" class="save-field flex-1 px-3 py-2 rounded-xl border border-yellow-200 bg-white font-bold text-sm" placeholder="Benda warna KUNING..." />
+          </div>
+          <div class="flex items-center gap-3 bg-green-50 p-3 rounded-2xl border-2 border-green-200">
+            <span class="w-8 h-8 rounded-full bg-green-500 shrink-0"></span>
+            <input type="text" data-save="d5_green" class="save-field flex-1 px-3 py-2 rounded-xl border border-green-200 bg-white font-bold text-sm" placeholder="Benda warna HIJAU..." />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-pink-50 p-4 rounded-2xl border-2 border-pink-200">
+          <div>
+            <label class="text-xs font-bold text-pink-700">My favorite color is (Warna favoritku):</label>
+            <input type="text" data-save="d5_fav_color" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-pink-200 bg-white font-bold" placeholder="contoh: blue" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-pink-700">My favorite toy is a (Mainan favoritku):</label>
+            <input type="text" data-save="d5_fav_toy" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-pink-200 bg-white font-bold" placeholder="contoh: toy car" />
+          </div>
+        </div>
+      </div>
+
+      <div class="day-challenge-box" data-day="5" data-text="Ambil 1 mainanmu lalu katakan: 'This is my [toy]. It is [color]!'"></div>
+    </section>
+
+    <!-- ==================== DAY 6 ==================== -->
+    <section id="tab-day6" class="tab-panel hidden space-y-6">
+      <div class="kid-card bg-gradient-to-r from-blue-400 to-cyan-500 text-white p-6 border-4 border-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">DAY 6 OF 10</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">⚽ My Hobbies &amp; What I Like</h2>
+            <p class="text-cyan-50 text-sm mt-1">Ceritakan kegiatan yang paling kamu sukai saat liburan!</p>
+          </div>
+          <span class="text-5xl">🎨</span>
+        </div>
+      </div>
+
+      <div class="kid-card bg-white p-6 border-4 border-cyan-200">
+        <h3 class="text-xl font-bold text-cyan-700 mb-3">🌟 Fun Hobbies (Klik 🔊 untuk dengar!)</h3>
+        <div id="hobbies-day6" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="kid-card bg-white p-5 border-4 border-cyan-200">
+          <h3 class="text-lg font-bold text-cyan-700 mb-2">🎨 A. Draw Your Favorite Hobby</h3>
+          <div class="canvas-toolbar flex flex-wrap items-center gap-2 mb-2" data-target="canvas-day6"></div>
+          <canvas id="canvas-day6" class="draw-canvas w-full h-56"></canvas>
+        </div>
+        <div class="kid-card bg-white p-5 border-4 border-blue-200 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-blue-700 mb-3">✍️ B. Complete Your Story</h3>
+            <div class="space-y-3 bg-blue-50 p-4 rounded-2xl border-2 border-blue-100">
+              <div>
+                <label class="text-sm font-bold text-slate-700">My hobby is (Hobiku):</label>
+                <input type="text" data-save="d6_hobby" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-blue-200 bg-white font-bold" placeholder="contoh: drawing" />
+              </div>
+              <div>
+                <label class="text-sm font-bold text-slate-700">I also like (Aku juga suka):</label>
+                <input type="text" data-save="d6_like" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-blue-200 bg-white font-bold" placeholder="contoh: singing" />
+              </div>
+            </div>
+          </div>
+          <button onclick="speakDay6Hobby()" class="mt-4 kid-btn w-full bg-cyan-500 hover:bg-cyan-600 text-white font-fun font-bold py-3 rounded-2xl shadow-md">
+            🔊 Dengarkan Hobiku!
+          </button>
+        </div>
+      </div>
+
+      <div class="day-challenge-box" data-day="6" data-text="Peragakan hobimu tanpa suara (Charades) dan biarkan orang rumah menebaknya!"></div>
+    </section>
+
+    <!-- ==================== DAY 7 ==================== -->
+    <section id="tab-day7" class="tab-panel hidden space-y-6">
+      <div class="kid-card bg-gradient-to-r from-emerald-400 to-teal-500 text-white p-6 border-4 border-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">DAY 7 OF 10</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">🍕 Yummy Food &amp; Drinks</h2>
+            <p class="text-emerald-50 text-sm mt-1">Sebutkan makanan favorit dan cara meminta dengan sopan!</p>
+          </div>
+          <span class="text-5xl">🧃</span>
+        </div>
+      </div>
+
+      <div class="kid-card bg-white p-6 border-4 border-emerald-200">
+        <h3 class="text-xl font-bold text-emerald-700 mb-3">🍽️ Food &amp; Drinks Vocabulary</h3>
+        <div id="food-day7" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+      </div>
+
+      <div class="kid-card bg-amber-50 p-6 border-4 border-amber-200">
+        <h3 class="text-xl font-bold text-amber-700 mb-3">🏪 Little Cafe Roleplay (Menu Liburan Impianmu!)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="text-sm font-bold text-amber-800">My Favorite Food (Makanan):</label>
+            <input type="text" data-save="d7_food" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-amber-300 bg-white font-bold" placeholder="contoh: fried rice" />
+          </div>
+          <div>
+            <label class="text-sm font-bold text-amber-800">My Favorite Drink (Minuman):</label>
+            <input type="text" data-save="d7_drink" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-amber-300 bg-white font-bold" placeholder="contoh: orange juice" />
+          </div>
+          <div>
+            <label class="text-sm font-bold text-amber-800">My Favorite Fruit (Buah):</label>
+            <input type="text" data-save="d7_fruit" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-amber-300 bg-white font-bold" placeholder="contoh: apple" />
+          </div>
+        </div>
+        <button onclick="speakDay7Order()" class="mt-4 kid-btn bg-emerald-500 hover:bg-emerald-600 text-white font-fun font-bold px-5 py-2.5 rounded-2xl shadow-md">
+          🔊 Pesan di Little Cafe!
+        </button>
+      </div>
+
+      <div class="day-challenge-box" data-day="7" data-text="Saat jam makan hari ini, katakan: 'Thank you for the food! It is yummy!'"></div>
+    </section>
+
+    <!-- ==================== DAY 8 ==================== -->
+    <section id="tab-day8" class="tab-panel hidden space-y-6">
+      <div class="kid-card bg-gradient-to-r from-indigo-400 to-purple-500 text-white p-6 border-4 border-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">DAY 8 OF 10</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">⏰ My Daily Routine (Kegiatan Harianku)</h2>
+            <p class="text-indigo-50 text-sm mt-1">Ceritakan kegiatanmu dari bangun pagi sampai tidur malam!</p>
+          </div>
+          <span class="text-5xl">🌞</span>
+        </div>
+      </div>
+
+      <div class="kid-card bg-white p-6 border-4 border-indigo-200">
+        <h3 class="text-xl font-bold text-indigo-700 mb-3">📋 Daily Actions &amp; My Daily Checklist</h3>
+        <div id="routine-day8" class="space-y-2.5"></div>
+      </div>
+
+      <div class="day-challenge-box" data-day="8" data-text="Ceritakan 3 kegiatan pagimu: 'I wake up, I take a bath, and I eat breakfast!'"></div>
+    </section>
+
+    <!-- ==================== DAY 9 ==================== -->
+    <section id="tab-day9" class="tab-panel hidden space-y-6">
+      <div class="kid-card bg-gradient-to-r from-amber-400 to-orange-500 text-white p-6 border-4 border-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">DAY 9 OF 10</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">🎤 Asking Simple Questions (Little Reporter)</h2>
+            <p class="text-amber-50 text-sm mt-1">Waktunya menjadi pewawancara cilik dengan 5 Pertanyaan Super!</p>
+          </div>
+          <span class="text-5xl">📰</span>
+        </div>
+      </div>
+
+      <div class="kid-card bg-white p-6 border-4 border-amber-200">
+        <h3 class="text-xl font-bold text-amber-600 mb-3">❓ 5 Super Questions (Klik 🔊 untuk latihan bertanya!)</h3>
+        <div id="questions-day9" class="space-y-2.5"></div>
+      </div>
+
+      <div class="kid-card bg-orange-50 p-6 border-4 border-orange-200">
+        <h3 class="text-xl font-bold text-orange-600 mb-3">📝 Little Reporter Mission! (Catatan Wawancara)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs font-bold text-orange-800">1. Name (Nama):</label>
+            <input type="text" data-save="d9_name" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-orange-200 bg-white font-bold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-orange-800">2. Age (Umur):</label>
+            <input type="text" data-save="d9_age" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-orange-200 bg-white font-bold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-orange-800">3. City (Kota):</label>
+            <input type="text" data-save="d9_city" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-orange-200 bg-white font-bold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-orange-800">4. Feeling today (Perasaan):</label>
+            <input type="text" data-save="d9_feeling" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-orange-200 bg-white font-bold" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-xs font-bold text-orange-800">5. Hobby (Hobi):</label>
+            <input type="text" data-save="d9_hobby" class="save-field w-full mt-1 px-3 py-2 rounded-xl border-2 border-orange-200 bg-white font-bold" />
+          </div>
+        </div>
+      </div>
+
+      <div class="day-challenge-box" data-day="9" data-text="Tukar peran! Biarkan temanmu bertanya dan kamu menjawab dengan suara jelas!"></div>
+    </section>
+
+    <!-- ==================== DAY 10 ==================== -->
+    <section id="tab-day10" class="tab-panel hidden space-y-6">
+      <div class="kid-card bg-gradient-to-r from-pink-500 via-amber-400 to-sky-500 text-white p-6 border-4 border-white no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">DAY 10 OF 10 — GRAND FINALE!</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">🏆 My Big Self-Introduction Show!</h2>
+            <p class="text-white/95 text-sm mt-1">Horeee! Kamu siap tampil memperkenalkan diri secara lengkap!</p>
+          </div>
+          <span class="text-5xl">🎉</span>
+        </div>
+      </div>
+
+      <!-- Auto Script Generator -->
+      <div class="kid-card bg-white p-6 border-4 border-sky-200 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-xl font-bold text-blue-700">📜 My Complete Introduction Script (Otomatis!)</h3>
+          <button onclick="speakFullScript()" class="kid-btn bg-blue-500 hover:bg-blue-600 text-white font-fun font-bold px-5 py-2.5 rounded-2xl shadow-md">
+            🔊 Bacakan Semua Naskah!
+          </button>
+        </div>
+        <div id="final-script-box" class="bg-sky-50 p-5 rounded-2xl border-2 border-dashed border-sky-300 text-base sm:text-lg leading-relaxed font-semibold text-slate-800 space-y-1.5"></div>
+      </div>
+
+      <!-- Mini Picture Dictionary -->
+      <div class="kid-card bg-white p-6 border-4 border-teal-200 no-print">
+        <h3 class="text-xl font-bold text-teal-700 mb-3">📖 Bonus: Mini Picture Dictionary</h3>
+        <div id="dict-day10" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Certificate of Achievement -->
+      <div id="certificate-print-area" class="kid-card bg-amber-50 p-8 sm:p-10 border-8 border-double border-amber-400 text-center space-y-4">
+        <div class="text-5xl">🏅</div>
+        <p class="text-xs sm:text-sm font-bold tracking-widest text-teal-700 uppercase">Certificate of Achievement</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-blue-700">Super English Speaker!</h2>
+        <p class="text-sm sm:text-base text-slate-600">This certificate is proudly awarded to (Diberikan dengan bangga kepada):</p>
+        <div id="cert-name" class="text-2xl sm:text-4xl font-fun font-bold text-amber-600 border-b-4 border-slate-700 inline-block px-8 pb-2 min-w-[260px]">
+          Little Explorer
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto">
+          For completing the <strong>10-Day Holiday English Adventure</strong> and bravely speaking English with a big smile! 🌟
+        </p>
+        <div class="pt-6 flex flex-wrap justify-around gap-6 text-sm text-slate-600">
+          <div>
+            <p class="font-bold text-slate-800" id="cert-date"></p>
+            <div class="w-40 border-t-2 border-slate-400 mt-1 pt-1 text-xs">Date (Tanggal)</div>
+          </div>
+          <div>
+            <p class="font-bold text-slate-800">Teacher / Parent</p>
+            <div class="w-40 border-t-2 border-slate-400 mt-1 pt-1 text-xs">Signature (Tanda Tangan)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 no-print">
+        <button onclick="printCertificate()" class="kid-btn bg-amber-400 hover:bg-amber-500 text-amber-950 font-fun font-bold px-6 py-3 rounded-2xl shadow-lg text-base">
+          🖨️ Cetak / Simpan Sertifikat (PDF)
+        </button>
+        <button onclick="fireConfetti()" class="kid-btn bg-pink-400 hover:bg-pink-500 text-white font-fun font-bold px-6 py-3 rounded-2xl shadow-lg text-base">
+          🎉 Rayakan dengan Confetti!
+        </button>
+      </div>
+
+      <div class="day-challenge-box no-print" data-day="10" data-text="Tampilkan perkenalan dirimu di depan keluarga dengan senyum lebar!"></div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== DATA ====================
+    const STORAGE_KEY = 'english_adventure_10day_v1';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (!state.completed) state.completed = {};
+    if (!state.fields) state.fields = {};
+    if (!state.routine) state.routine = {};
+
+    const daysMeta = [
+      { id: 1, title: 'Hello & Name', emoji: '👋', color: 'bg-sky-100 border-sky-300 text-sky-800' },
+      { id: 2, title: 'Age & City', emoji: '🎂', color: 'bg-teal-100 border-teal-300 text-teal-800' },
+      { id: 3, title: 'Feelings', emoji: '💖', color: 'bg-purple-100 border-purple-300 text-purple-800' },
+      { id: 4, title: 'My Family', emoji: '👨‍👩‍👧', color: 'bg-orange-100 border-orange-300 text-orange-800' },
+      { id: 5, title: 'Colors & Toys', emoji: '🌈', color: 'bg-pink-100 border-pink-300 text-pink-800' },
+      { id: 6, title: 'My Hobbies', emoji: '⚽', color: 'bg-cyan-100 border-cyan-300 text-cyan-800' },
+      { id: 7, title: 'Food & Drinks', emoji: '🍕', color: 'bg-emerald-100 border-emerald-300 text-emerald-800' },
+      { id: 8, title: 'Daily Routine', emoji: '⏰', color: 'bg-indigo-100 border-indigo-300 text-indigo-800' },
+      { id: 9, title: 'Questions', emoji: '🎤', color: 'bg-amber-100 border-amber-300 text-amber-800' },
+      { id: 10, title: 'Big Show!', emoji: '🏆', color: 'bg-rose-100 border-rose-300 text-rose-800' },
+    ];
+
+    // ==================== SPEECH SYNTHESIS ====================
+    function speak(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Maaf, browser ini tidak mendukung suara.', '⚠️');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.9;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ==================== TOAST & CONFETTI ====================
+    let toastTimer;
+    function showToast(msg, icon = '🌟') {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#fbbf24', '#38bdf8', '#fb7185', '#34d399', '#a78bfa', '#fb923c'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 100,
+        r: 5 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 130) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // ==================== SAVE / LOAD ====================
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgressUI();
+      updateFinalScript();
+    }
+
+    function syncProfileInputs() {
+      const name = state.fields.prof_name || '';
+      const nick = state.fields.prof_nick || '';
+      const age = state.fields.prof_age || '';
+      const city = state.fields.prof_city || '';
+      document.getElementById('prof-name').value = name;
+      document.getElementById('prof-nick').value = nick;
+      document.getElementById('prof-age').value = age;
+      document.getElementById('prof-city').value = city;
+      document.querySelectorAll('.sync-name').forEach(el => el.value = name);
+      document.querySelectorAll('.sync-nick').forEach(el => el.value = nick);
+      document.querySelectorAll('.sync-age').forEach(el => el.value = age);
+      document.querySelectorAll('.sync-city').forEach(el => el.value = city);
+      document.getElementById('cert-name').textContent = name || 'Little Explorer';
+    }
+
+    // ==================== NAVIGATION ====================
+    let activeTab = 'home';
+    function buildNav() {
+      const nav = document.getElementById('nav-tabs');
+      let html = `<button onclick="showTab('home')" id="nav-home" class="kid-btn px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-fun font-bold border-2 border-sky-300 bg-sky-100 text-sky-800 whitespace-nowrap">🏠 Beranda</button>`;
+      daysMeta.forEach(d => {
+        const done = state.completed[d.id];
+        html += `<button onclick="showTab('day${d.id}')" id="nav-day${d.id}" class="kid-btn px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-fun font-bold border-2 whitespace-nowrap ${done ? 'bg-emerald-100 border-emerald-400 text-emerald-800' : 'bg-white border-slate-200 text-slate-700'}">
+          ${done ? '⭐' : d.emoji} Day ${d.id}
+        </button>`;
+      });
+      nav.innerHTML = html;
+    }
+
+    function showTab(id) {
+      activeTab = id;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + id);
+      if (target) target.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Highlight nav
+      document.querySelectorAll('#nav-tabs button').forEach(b => b.classList.remove('ring-2', 'ring-amber-400'));
+      const btn = document.getElementById('nav-' + id);
+      if (btn) btn.classList.add('ring-2', 'ring-amber-400');
+      // Resize canvases if visible
+      if (['day1', 'day3', 'day4', 'day6'].includes(id)) {
+        setTimeout(() => resizeCanvas('canvas-' + id), 50);
+      }
+      if (id === 'day10') updateFinalScript();
+    }
+
+    function updateProgressUI() {
+      const count = daysMeta.filter(d => state.completed[d.id]).length;
+      const pct = Math.round((count / 10) * 100);
+      document.getElementById('completed-count').textContent = count;
+      document.getElementById('progress-percent').textContent = pct + '%';
+      document.getElementById('progress-bar-fill').style.width = pct + '%';
+      buildNav();
+      // Map grid
+      const grid = document.getElementById('progress-map-grid');
+      grid.innerHTML = daysMeta.map(d => {
+        const done = state.completed[d.id];
+        return `
+          <button onclick="showTab('day${d.id}')" class="kid-btn kid-card p-4 border-4 text-center flex flex-col items-center justify-center gap-1 ${done ? 'bg-emerald-50 border-emerald-400' : d.color}">
+            <div class="text-3xl">${done ? '⭐' : d.emoji}</div>
+            <div class="font-fun font-bold text-sm">Day ${d.id}</div>
+            <div class="text-xs font-semibold opacity-90">${d.title}</div>
+            <span class="mt-1 text-[10px] px-2 py-0.5 rounded-full font-bold ${done ? 'bg-emerald-500 text-white' : 'bg-white/70 text-slate-600'}">
+              ${done ? 'Selesai ✓' : 'Mulai'}
+            </span>
+          </button>`;
+      }).join('');
+      // Challenge boxes
+      document.querySelectorAll('.day-challenge-box').forEach(box => {
+        const day = box.dataset.day;
+        const done = !!state.completed[day];
+        box.innerHTML = `
+          <div class="kid-card p-5 border-4 ${done ? 'bg-emerald-50 border-emerald-400' : 'bg-amber-50 border-amber-300'} flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-base ${done ? 'text-emerald-800' : 'text-amber-800'}">🎯 Speaking Challenge Day ${day}</h4>
+              <p class="text-sm text-slate-700">${box.dataset.text}</p>
+            </div>
+            <button onclick="toggleDayComplete(${day})" class="kid-btn px-5 py-2.5 rounded-2xl font-fun font-bold text-sm shadow-md ${done ? 'bg-emerald-500 text-white' : 'bg-amber-400 hover:bg-amber-500 text-amber-950'}">
+              ${done ? '⭐ Selesai!' : '☐ Tandai Selesai'}
+            </button>
+          </div>`;
+      });
+    }
+
+    function toggleDayComplete(day) {
+      state.completed[day] = !state.completed[day];
+      saveState();
+      if (state.completed[day]) {
+        fireConfetti();
+        showToast(`Hore! Day ${day} Selesai! Bintang bertambah!`, '⭐');
+      }
+    }
+
+    // ==================== RENDER SECTIONS ====================
+    function vocabCard(en, read, id, emoji = '💬') {
+      return `
+        <div class="bg-sky-50/70 p-3.5 rounded-2xl border-2 border-sky-200 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-blue-700 text-sm sm:text-base">${emoji} ${en}</div>
+            <div class="text-xs text-slate-500 italic">/${read}/</div>
+            <div class="text-xs font-bold text-teal-700 mt-0.5">${id}</div>
+          </div>
+          <button onclick="speak('${en.replace(/'/g, "\\'")}')" class="kid-btn bg-white hover:bg-sky-100 border-2 border-sky-200 px-3 py-2 rounded-xl text-base shadow-sm">🔊</button>
+        </div>`;
+    }
+
+    function initContent() {
+      // Day 1 Vocab
+      document.getElementById('vocab-day1').innerHTML = [
+        ['Hello! / Hi!', 'he-lou / hai', 'Halo! / Hai!', '👋'],
+        ['Good morning', 'gud mor-ning', 'Selamat pagi', '🌅'],
+        ['Good afternoon', 'gud af-ter-nun', 'Selamat siang/sore', '☀️'],
+        ['Good evening', 'gud iv-ning', 'Selamat malam', '🌆'],
+        ['Good night', 'gud nait', 'Selamat tidur', '🌙'],
+        ['What is your name?', 'wot iz yor neim?', 'Siapa namamu?', '❓'],
+        ['My name is', 'mai neim iz', 'Nama saya...', '🪪'],
+        ['Nice to meet you!', 'nais tu mit yu!', 'Senang bertemu!', '🤝'],
+      ].map(v => vocabCard(...v)).join('');
+
+      // Day 2 Numbers
+      const nums = [
+        [1,'One','wan'],[2,'Two','tu'],[3,'Three','tri'],[4,'Four','for'],
+        [5,'Five','faiv'],[6,'Six','siks'],[7,'Seven','se-ven'],[8,'Eight','eit'],
+        [9,'Nine','nain'],[10,'Ten','ten'],[11,'Eleven','i-le-ven'],[12,'Twelve','twelv']
+      ];
+      document.getElementById('numbers-day2').innerHTML = nums.map(([n, en, r]) => `
+        <button onclick="speak('${en}')" class="kid-btn bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 p-3 rounded-2xl text-center">
+          <div class="text-2xl font-fun font-bold text-teal-700">${n}</div>
+          <div class="text-sm font-bold text-slate-800">${en}</div>
+          <div class="text-[11px] text-slate-500">(${r}) 🔊</div>
+        </button>`).join('');
+
+      // Day 3 Feelings
+      document.getElementById('feelings-day3').innerHTML = [
+        ['I am happy!', 'ai em he-pi', 'Senang', '😊'],
+        ['I am excited!', 'ik-sai-tid', 'Bersemangat', '🤩'],
+        ['I am sleepy.', 'ai em sli-pi', 'Mengantuk', '😴'],
+        ['I am hungry.', 'hang-gri', 'Lapar', '😋'],
+        ['I am thirsty.', 'ters-ti', 'Haus', '🥤'],
+        ['I am sad.', 'ai em sed', 'Sedih', '😢'],
+      ].map(([en, r, id, em]) => `
+        <button onclick="speak('${en}')" class="kid-btn bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 p-3 rounded-2xl text-center">
+          <div class="text-3xl mb-1">${em}</div>
+          <div class="text-xs font-bold text-purple-800">${en}</div>
+          <div class="text-[11px] text-slate-600">${id} 🔊</div>
+        </button>`).join('');
+
+      // Day 3 Polite Words
+      document.getElementById('polite-day3').innerHTML = [
+        ['Please', 'plis', 'Tolong', '🙏'],
+        ['Thank you', 'tengk yu', 'Terima kasih', '💛'],
+        ['Sorry', 'so-ri', 'Maaf', '🙇'],
+        ['Excuse me', 'iks-kyuz mi', 'Permisi', '✋'],
+      ].map(v => vocabCard(...v)).join('');
+
+      // Day 3 Quiz
+      const quizData = [
+        { q: '1. Saat meminta bantuan:', ans: 'Please' },
+        { q: '2. Saat menerima hadiah:', ans: 'Thank you' },
+        { q: '3. Saat tidak sengaja menyenggol teman:', ans: 'Sorry' },
+        { q: '4. Saat ingin lewat di depan orang:', ans: 'Excuse me' },
+      ];
+      const opts = ['Please', 'Thank you', 'Sorry', 'Excuse me'];
+      document.getElementById('polite-quiz').innerHTML = quizData.map((item, idx) => `
+        <div class="bg-pink-50/70 p-3 rounded-2xl border-2 border-pink-100">
+          <p class="font-bold text-slate-700 mb-2">${item.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${opts.map(o => `<button onclick="checkQuiz(${idx}, '${o}', '${item.ans}', this)" class="kid-btn px-3 py-1 rounded-xl bg-white border-2 border-pink-200 font-bold text-xs hover:bg-pink-100">${o}</button>`).join('')}
+          </div>
+        </div>`).join('');
+
+      // Day 4 Family
+      document.getElementById('vocab-day4').innerHTML = [
+        ['Father / Dad', 'fa-dher', 'Ayah', '👨'],
+        ['Mother / Mom', 'ma-dher', 'Ibu', '👩'],
+        ['Brother', 'bra-dher', 'Saudara laki-laki', '👦'],
+        ['Sister', 'sis-ter', 'Saudara perempuan', '👧'],
+        ['Grandfather', 'grend-fa-dher', 'Kakek', '👴'],
+        ['Grandmother', 'grend-ma-dher', 'Nenek', '👵'],
+        ['Baby', 'bei-bi', 'Adik bayi', '👶'],
+      ].map(v => vocabCard(...v)).join('');
+
+      // Day 5 Colors
+      const colors = [
+        ['Red', 'Merah', 'bg-red-500 text-white'],
+        ['Orange', 'Jingga', 'bg-orange-400 text-white'],
+        ['Yellow', 'Kuning', 'bg-yellow-300 text-slate-800'],
+        ['Green', 'Hijau', 'bg-green-500 text-white'],
+        ['Blue', 'Biru', 'bg-blue-500 text-white'],
+        ['Purple', 'Ungu', 'bg-purple-500 text-white'],
+        ['Pink', 'Merah muda', 'bg-pink-400 text-white'],
+        ['Black', 'Hitam', 'bg-slate-800 text-white'],
+      ];
+      document.getElementById('colors-day5').innerHTML = colors.map(([en, id, cls]) => `
+        <button onclick="speak('${en}')" class="kid-btn ${cls} p-4 rounded-2xl shadow-md font-fun font-bold">
+          <div class="text-lg">${en} 🔊</div>
+          <div class="text-xs opacity-90">${id}</div>
+        </button>`).join('');
+
+      // Day 5 Toys
+      document.getElementById('toys-day5').innerHTML = [
+        ['Ball', 'Bola', '⚽'], ['Doll', 'Boneka', '🧸'], ['Toy car', 'Mobil-mobilan', '🚗'],
+        ['Kite', 'Layang-layang', '🪁'], ['Bike', 'Sepeda', '🚲'], ['Puzzle', 'Puzzle', '🧩']
+      ].map(([en, id, em]) => `
+        <button onclick="speak('${en}')" class="kid-btn bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 p-3 rounded-2xl text-center">
+          <div class="text-3xl">${em}</div>
+          <div class="text-sm font-bold text-purple-800">${en} 🔊</div>
+          <div class="text-xs text-slate-500">${id}</div>
+        </button>`).join('');
+
+      // Day 6 Hobbies
+      document.getElementById('hobbies-day6').innerHTML = [
+        ['Reading books', 'ri-ding buks', 'Membaca buku', '📚'],
+        ['Drawing & coloring', 'dro-ing', 'Menggambar', '🎨'],
+        ['Singing & dancing', 'sing-ing', 'Menyanyi & menari', '🎵'],
+        ['Playing football', 'fut-bol', 'Sepak bola', '⚽'],
+        ['Riding a bike', 'rai-ding e baik', 'Bersepeda', '🚲'],
+        ['Swimming', 'swi-ming', 'Berenang', '🏊'],
+      ].map(v => vocabCard(...v)).join('');
+
+      // Day 7 Food
+      document.getElementById('food-day7').innerHTML = [
+        ['Fried rice', 'Nasi goreng', '🍛'], ['Chicken', 'Ayam', '🍗'], ['Noodles', 'Mie', '🍜'],
+        ['Bread', 'Roti', '🍞'], ['Apple', 'Apel', '🍎'], ['Water', 'Air putih', '💧'],
+        ['Milk', 'Susu', '🥛'], ['Orange juice', 'Jus jeruk', '🧃'], ['Tea', 'Teh', '🍵'], ['Ice cream', 'Es krim', '🍦']
+      ].map(([en, id, em]) => `
+        <button onclick="speak('${en}')" class="kid-btn bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 p-3 rounded-2xl text-center">
+          <div class="text-3xl">${em}</div>
+          <div class="text-sm font-bold text-emerald-800">${en} 🔊</div>
+          <div class="text-xs text-slate-500">${id}</div>
+        </button>`).join('');
+
+      // Day 8 Routine
+      const routines = [
+        ['Morning (Pagi)', 'I wake up and smile!', 'Saya bangun tidur & tersenyum', '🌅'],
+        ['Morning (Pagi)', 'I brush my teeth', 'Saya menggosok gigi', '🪥'],
+        ['Morning (Pagi)', 'I take a bath', 'Saya mandi', '🛁'],
+        ['Morning (Pagi)', 'I eat breakfast', 'Saya sarapan', '🍳'],
+        ['Afternoon (Siang)', 'I play and study', 'Saya bermain dan belajar', '📚'],
+        ['Evening (Malam)', 'I eat dinner', 'Saya makan malam', '🍽️'],
+        ['Night (Tidur)', 'I go to sleep', 'Saya pergi tidur', '😴'],
+      ];
+      document.getElementById('routine-day8').innerHTML = routines.map(([t, en, id, em], i) => {
+        const checked = !!state.routine[i];
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/70 p-3.5 rounded-2xl border-2 border-indigo-200">
+            <label class="flex items-center gap-3 cursor-pointer flex-1">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRoutine(${i})" class="w-5 h-5 accent-indigo-600 rounded" />
+              <span class="text-2xl">${em}</span>
+              <div>
+                <span class="text-xs font-bold text-indigo-600 block">${t}</span>
+                <span class="font-bold text-slate-800">${en}</span>
+                <span class="text-xs text-slate-500 block">${id}</span>
+              </div>
+            </label>
+            <button onclick="speak('${en}')" class="kid-btn bg-white border-2 border-indigo-200 px-3 py-1.5 rounded-xl">🔊</button>
+          </div>`;
+      }).join('');
+
+      // Day 9 Questions
+      const qs = [
+        ['1. What is your name?', 'My name is ...'],
+        ['2. How old are you?', 'I am ... years old.'],
+        ['3. Where do you live?', 'I live in ...'],
+        ['4. How are you today?', 'I am happy!'],
+        ['5. What is your hobby?', 'My hobby is ...'],
+      ];
+      document.getElementById('questions-day9').innerHTML = qs.map(([q, a]) => `
+        <div class="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-200 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-amber-800">${q}</div>
+            <div class="text-xs text-slate-600">Contoh jawaban: <em>${a}</em></div>
+          </div>
+          <button onclick="speak('${q.slice(3)}')" class="kid-btn bg-white border-2 border-amber-300 px-3 py-2 rounded-xl">🔊</button>
+        </div>`).join('');
+
+      // Day 10 Dictionary
+      document.getElementById('dict-day10').innerHTML = [
+        ['Friend', 'Teman', '🧑‍🤝‍🧑'], ['Book', 'Buku', '📘'], ['Teacher', 'Guru', '👩‍🏫'], ['Smile', 'Senyum', '😊'],
+        ['Happy', 'Senang', '🥳'], ['School', 'Sekolah', '🏫'], ['Play', 'Bermain', '🎮'], ['Holiday', 'Liburan', '🏖️']
+      ].map(([en, id, em]) => `
+        <button onclick="speak('${en}')" class="kid-btn bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 p-3 rounded-2xl text-center">
+          <div class="text-3xl">${em}</div>
+          <div class="text-sm font-bold text-teal-800">${en} 🔊</div>
+          <div class="text-xs text-slate-600">${id}</div>
+        </button>`).join('');
+    }
+
+    function checkQuiz(idx, picked, ans, btn) {
+      if (picked === ans) {
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        speak(ans);
+        showToast('Benar sekali! Hebat!', '🎉');
+      } else {
+        btn.classList.add('bg-rose-100', 'border-rose-400');
+        showToast('Yuk coba lagi!', '💪');
+      }
+    }
+
+    function toggleRoutine(i) {
+      state.routine[i] = !state.routine[i];
+      saveState();
+    }
+
+    // ==================== SPEAK HELPERS ====================
+    function speakDay1Intro() {
+      const n = state.fields.prof_name || 'Raka';
+      const nk = state.fields.prof_nick || n;
+      speak(`Hello! My name is ${n}. You can call me ${nk}. Nice to meet you!`);
+    }
+    function speakDay2Intro() {
+      const n = state.fields.prof_name || 'Raka';
+      const a = state.fields.prof_age || 'eight';
+      const c = state.fields.prof_city || 'Indonesia';
+      speak(`Hello! My name is ${n}. I am ${a} years old. I live in ${c}.`);
+    }
+    function speakDay4Family() {
+      const d = state.fields.d4_dad || 'Andi';
+      const m = state.fields.d4_mom || 'Rina';
+      speak(`This is my father. His name is ${d}. This is my mother. Her name is ${m}. I love my family!`);
+    }
+    function speakDay6Hobby() {
+      const h = state.fields.d6_hobby || 'drawing';
+      const l = state.fields.d6_like || 'singing';
+      speak(`My hobby is ${h}. I also like ${l}!`);
+    }
+    function speakDay7Order() {
+      const f = state.fields.d7_food || 'fried rice';
+      const d = state.fields.d7_drink || 'orange juice';
+      speak(`I want ${f} and ${d}, please. Thank you! It is yummy!`);
+    }
+
+    function getFullScriptText() {
+      const name = state.fields.prof_name || '___';
+      const nick = state.fields.prof_nick || '___';
+      const age = state.fields.prof_age || '___';
+      const city = state.fields.prof_city || '___';
+      const color = state.fields.d5_fav_color || '___';
+      const hobby = state.fields.d6_hobby || '___';
+      const food = state.fields.d7_food || '___';
+      return `Hello everyone! Good morning! My name is ${name}. You can call me ${nick}. I am ${age} years old. I live in ${city}. Today, I feel happy! My favorite color is ${color}. My hobby is ${hobby} and my favorite food is ${food}. I love my family! Thank you for listening! Nice to meet you!`;
+    }
+
+    function updateFinalScript() {
+      const name = state.fields.prof_name || '________';
+      const nick = state.fields.prof_nick || '________';
+      const age = state.fields.prof_age || '____';
+      const city = state.fields.prof_city || '________';
+      const color = state.fields.d5_fav_color || '________';
+      const hobby = state.fields.d6_hobby || '________';
+      const food = state.fields.d7_food || '________';
+      document.getElementById('final-script-box').innerHTML = `
+        <p>Hello everyone! Good morning / Good afternoon!</p>
+        <p>My name is <span class="text-blue-700 underline decoration-amber-400 decoration-2">${name}</span>.</p>
+        <p>You can call me <span class="text-blue-700 underline decoration-amber-400 decoration-2">${nick}</span>.</p>
+        <p>I am <span class="text-blue-700 underline decoration-amber-400 decoration-2">${age}</span> years old.</p>
+        <p>I live in <span class="text-blue-700 underline decoration-amber-400 decoration-2">${city}</span>.</p>
+        <p>Today, I feel <span class="text-emerald-600">happy!</span></p>
+        <p>My favorite color is <span class="text-pink-600 underline decoration-pink-300 decoration-2">${color}</span>.</p>
+        <p>My hobby is <span class="text-purple-600 underline decoration-purple-300 decoration-2">${hobby}</span> and my favorite food is <span class="text-orange-600 underline decoration-orange-300 decoration-2">${food}</span>.</p>
+        <p>I love my family! Thank you for listening! Nice to meet you! 😊</p>`;
+    }
+
+    function speakFullScript() {
+      speak(getFullScriptText().replace(/___/g, ''));
+    }
+
+    function printCertificate() {
+      window.print();
+    }
+
+    // ==================== DRAWING CANVASES ====================
+    const canvasColors = ['#1e293b', '#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#ec4899'];
+    const canvasColorState = {};
+
+    function initCanvases() {
+      document.querySelectorAll('.canvas-toolbar').forEach(tb => {
+        const id = tb.dataset.target;
+        canvasColorState[id] = canvasColors[0];
+        tb.innerHTML = canvasColors.map(c =>
+          `<button onclick="setCanvasColor('${id}','${c}')" class="w-7 h-7 rounded-full border-2 border-white shadow-sm" style="background:${c}"></button>`
+        ).join('') + `<button onclick="clearCanvas('${id}')" class="ml-auto kid-btn bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold px-3 py-1.5 rounded-xl">🗑️ Hapus</button>`;
+        setupDrawEvents(id);
+      });
+    }
+
+    function setCanvasColor(id, color) {
+      canvasColorState[id] = color;
+    }
+
+    function resizeCanvas(id) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+        canvas.width = Math.floor(rect.width);
+        canvas.height = Math.floor(rect.height);
+      }
+    }
+
+    function clearCanvas(id) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function setupDrawEvents(id) {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+      function start(e) {
+        e.preventDefault();
+        drawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+      function move(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.strokeStyle = canvasColorState[id] || '#1e293b';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+      function end() { drawing = false; }
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+    }
+
+    // ==================== BIND INPUTS ====================
+    function bindInputs() {
+      const mapProfile = {
+        'prof-name': 'prof_name', 'prof-nick': 'prof_nick',
+        'prof-age': 'prof_age', 'prof-city': 'prof_city'
+      };
+      Object.entries(mapProfile).forEach(([elId, key]) => {
+        document.getElementById(elId).addEventListener('input', e => {
+          state.fields[key] = e.target.value;
+          syncProfileInputs();
+          saveState();
+        });
+      });
+      // Synced inputs inside Day 1 & Day 2
+      document.querySelectorAll('.sync-name').forEach(el => el.addEventListener('input', e => { state.fields.prof_name = e.target.value; syncProfileInputs(); saveState(); }));
+      document.querySelectorAll('.sync-nick').forEach(el => el.addEventListener('input', e => { state.fields.prof_nick = e.target.value; syncProfileInputs(); saveState(); }));
+      document.querySelectorAll('.sync-age').forEach(el => el.addEventListener('input', e => { state.fields.prof_age = e.target.value; syncProfileInputs(); saveState(); }));
+      document.querySelectorAll('.sync-city').forEach(el => el.addEventListener('input', e => { state.fields.prof_city = e.target.value; syncProfileInputs(); saveState(); }));
+      // Generic save fields
+      document.querySelectorAll('.save-field').forEach(el => {
+        const key = el.dataset.save;
+        if (state.fields[key]) el.value = state.fields[key];
+        el.addEventListener('input', e => {
+          state.fields[key] = e.target.value;
+          saveState();
+        });
+      });
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('load', () => {
+      document.getElementById('cert-date').textContent = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      initContent();
+      initCanvases();
+      syncProfileInputs();
+      bindInputs();
+      updateProgressUI();
+      updateFinalScript();
+      showTab('home');
+    });
+  </script>
+</body>
+</html>
